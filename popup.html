@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Offenlage</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="https://www.offenlage.de/" target="_blank" rel="noopener" aria-label="Offenlage – Startseite"><svg class="wortmarke" viewBox="0 0 8514 875" style="display:inline-block;flex:none;width:8.514em;height:.875em;margin-bottom:.125em;vertical-align:-.125em;overflow:visible" role="img" aria-label="Offenlage"><path d="M485 892Q350 892 248 843Q147 794 90 706Q34 618 34 500Q34 382 90 294Q147 206 248 157Q350 108 485 108Q620 108 722 157Q823 206 880 294Q936 382 936 500Q936 618 880 706Q823 794 722 843Q620 892 485 892ZM485 685Q552 685 600 662Q649 640 675 598Q701 557 701 500Q701 443 675 402Q649 360 600 338Q552 315 485 315Q418 315 370 338Q321 360 295 402Q269 443 269 500Q269 557 295 598Q321 640 370 662Q418 685 485 685ZM1138 425H1685V620H1138ZM1704 125V320H1149L1258 213V875H1025V125ZM1909 425H2456V620H1909ZM2475 125V320H1920L2029 213V875H1796V125ZM3222 418V582H2665V418ZM2824 500 2777 790 2686 689H3257V875H2546L2602 500L2546 125H3252V311H2686L2777 210ZM4055 709 3988 723V125H4214V875H3922L3519 277L3585 263V875H3360V125H3661ZM4566 125V772L4461 668H5020V875H4333V125ZM5257 740V554H5771V740ZM5672 125 6008 875H5759L5487 226H5550L5277 875H5029L5364 125ZM6790 551Q6787 617 6763 678Q6739 740 6693 788Q6647 837 6577 864Q6507 892 6413 892Q6325 892 6248 866Q6171 841 6112 792Q6053 742 6020 669Q5986 596 5986 500Q5986 404 6020 331Q6053 258 6114 208Q6174 159 6254 134Q6333 108 6425 108Q6552 108 6644 146Q6735 184 6791 251Q6847 318 6863 405H6629Q6620 372 6592 348Q6563 325 6521 312Q6479 300 6427 300Q6363 300 6316 322Q6270 344 6245 388Q6220 432 6220 500Q6220 568 6248 614Q6275 660 6326 683Q6378 706 6448 706Q6516 706 6568 688Q6621 670 6653 635Q6685 600 6691 548ZM6462 621V476H6870V875H6707L6673 583L6716 621ZM7631 418V582H7074V418ZM7233 500 7186 790 7095 689H7666V875H6955L7011 500L6955 125H7661V311H7095L7186 210Z" fill="currentColor"/><g transform="translate(7764.0 59.8) scale(8.1522)"><path d="M20 58 V40 A26 26 0 0 1 69.6 29" fill="none" stroke="currentColor" stroke-width="21"/><rect x="4" y="50" width="84" height="47.5" rx="9" fill="#d4ff3a" stroke="currentColor" stroke-width="5"/><circle cx="46" cy="69" r="6" fill="#111"/><rect x="42.5" y="71" width="7" height="14" rx="2" fill="#111"/></g></svg></a>
+  <button type="button" class="knopf" id="neu" title="Themen neu laden"><span id="stand">–:–</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg></button>
+  <button type="button" class="schalterknopf" id="zuEinstellungen" title="Einstellungen" aria-label="Einstellungen"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+  <button type="button" class="zurueck" id="zuThemen" hidden>← Themen</button>
+</header>
+
+<section id="themenansicht">
+  <main>
+    <h1>Top-Themen, offen lesbar</h1>
+    <ol id="themen"><li class="leer">Daten werden geladen …</li></ol>
+  </main>
+  <footer><a href="https://www.offenlage.de/" target="_blank" rel="noopener">Alle Themen auf offenlage.de →</a></footer>
+</section>
+
+<section id="einstellungen" hidden>
+  <main>
+    <div class="seite" id="seite" hidden>
+      <div class="seite-kopf"><span class="kicker">Aktuelle Seite</span><b id="seiteName"></b></div>
+      <div class="zahlen" id="seiteZahlen" hidden><span class="z-offen" id="zOffen"></span><span class="z-pw" id="zPaywall"></span></div>
+      <label class="pause"><input type="checkbox" id="pause"><span class="sw"></span><span id="pauseText">Pausieren</span></label>
+    </div>
+    <h2 class="frage">Wie viel Offenlage?</h2>
+    <div class="modi" role="radiogroup" aria-label="Wie viel Offenlage?">
+      <label class="modus"><input type="radio" name="modus" value="normal"><span><b>Normal</b><small>Marken an Überschriften, offene Alternativen</small></span></label>
+      <label class="modus"><input type="radio" name="modus" value="hardcore"><span><b>Hardcore</b><small>Paywall-Artikel dunkel überdeckt</small></span></label>
+    </div>
+    <div class="bib"><span class="bi" id="bibkarte"></span><span class="bibtext"><label for="bibliothek">Meine Bibliothek</label><a href="https://www.offenlage.de/bibliothek/" target="_blank" rel="noopener">So geht das →</a></span><select id="bibliothek"><option value="">keine</option></select>
+    <div class="bibfeld" id="bibfeld" hidden><input type="text" id="bibadresse" inputmode="url" autocomplete="off" spellcheck="false" placeholder="bib-deinestadt.genios.de" aria-label="Genios-Adresse deiner Bibliothek"><small id="bibhilfe" role="status" hidden></small></div></div>
+    <h2>Extras</h2>
+    <label class="schalter"><input type="checkbox" id="eilmeldungen"><em>Eilmeldungen im Browser</em><span class="sw"></span></label>
+    <label class="schalter"><input type="checkbox" id="ohneSpringer"><em>Springer-Medien ausblenden</em><span class="sw"></span></label>
+    <label class="schalter"><input type="checkbox" id="springerHinweis"><em>Hinweis auf Springer-Seiten</em><span class="sw"></span></label>
+  </main>
+  <footer><a href="https://www.offenlage.de/" target="_blank" rel="noopener">offenlage.de</a><a href="https://www.offenlage.de/datenschutz/#erweiterung" target="_blank" rel="noopener">Datenschutz</a></footer>
+</section>
+<script src="gemeinsam.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

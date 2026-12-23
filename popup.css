@@ -1,0 +1,94 @@
+@font-face{font-family:"Unbounded";font-weight:800;src:url(fonts/unbounded-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:400;src:url(fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:600;src:url(fonts/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:700;src:url(fonts/inter-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:400;src:url(fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:600;src:url(fonts/ibm-plex-mono-latin-600-normal.woff2) format("woff2")}
+:root{--green:#41550c;--ink:#141414;--paper:#fafaf7;--white:#fff;--surface:#f0f1eb;--muted:#62645d;--line:#e2e4dc;--lime:#d4ff3a;--chip:#eaf1d5;--chiptext:#34450d;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+/* Gestaltung wie Entwurf 5 der Website (11.12.): helles Papier, Inter, Lime nur als Akzent */
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;width:360px;background:var(--paper);color:var(--ink);font:14px/1.45 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+header{display:flex;align-items:center;gap:6px;padding:14px 14px 12px 16px;border-bottom:1px solid var(--line)}
+.logo{font:800 19px/1 "Unbounded",system-ui,sans-serif;letter-spacing:-.01em;white-space:nowrap;color:var(--ink);text-decoration:none;margin-right:auto}
+.logo .schloss{display:inline-block;width:.75em;height:.815em;overflow:visible;margin-left:.06em;vertical-align:baseline}
+button{font:inherit;color:inherit;cursor:pointer}
+.knopf,.schalterknopf,.zurueck{height:30px;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--white);border:1px solid var(--line);border-radius:999px;color:var(--ink);padding:0 11px}
+.knopf{font:600 11px var(--mono);color:var(--muted)}
+.knopf svg{width:12px;height:12px}
+.knopf.laedt svg{animation:drehen .8s linear infinite}
+@keyframes drehen{to{transform:rotate(360deg)}}
+.schalterknopf{width:30px;padding:0}
+.schalterknopf svg{width:16px;height:16px}
+.zurueck{font:600 12px "Inter",system-ui,sans-serif;background:var(--ink);border-color:var(--ink);color:#fff}
+.knopf:hover,.schalterknopf:hover{border-color:#96a16d}
+:focus-visible{outline:2px solid #728d00;outline-offset:3px}
+main{padding:12px 16px 4px}
+h1,h2{font:600 11px/1.4 var(--mono);letter-spacing:.035em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+h2{margin:11px 0 2px}
+h2:first-child{margin-top:2px}
+ol{list-style:none;margin:0;padding:0}
+li{border-top:1px solid var(--line);padding:9px 0}
+li:first-child{border-top:0}
+li.leer{color:var(--muted)}
+li a{color:var(--ink);text-decoration:none;display:block}
+.t{font-weight:700;font-size:14.5px;line-height:1.3;letter-spacing:-.01em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
+/* Überfahren: Titel dunkelgrün wie auf der Website */
+.tt{transition:color .12s}
+li a:hover .tt,li a:focus-visible .tt,li a:hover .zahl{color:var(--green)}
+.n{font:11px var(--mono);color:var(--muted);display:block;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.eil{display:inline-block;background:var(--ink);color:var(--lime);border-radius:4px;font:600 9.5px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.04em;padding:0 5px;margin-right:6px;vertical-align:2px}
+/* Aufmacher: erstes Thema groß, ohne Bild, mit Lime-Unterstrich und „Lesen bei“ */
+.aufmacher{padding:6px 0 14px}
+.aufmacher .t{font-size:22px;line-height:1.16;letter-spacing:-.03em;-webkit-line-clamp:4;line-clamp:4}
+/* Lime-Unterstrich nur beim Aufmacher, wie auf der Website */
+.aufmacher .tt{background-image:linear-gradient(transparent 73%,var(--lime) 73%,var(--lime) 93%,transparent 93%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 2px;margin:0 -2px}
+.lesen{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;margin-top:10px;font-size:12px;color:var(--muted)}
+.lesen .pill{padding:3px 8px;border-radius:5px;background:var(--surface);color:var(--ink);font-weight:600;line-height:1.35}
+.lesen .zahl{color:var(--ink);font-weight:600;margin-left:2px}
+/* Einstellungen nach Vorschlag B (12.12.): Karte „Diese Seite“, drei Modi, Extras als Zeilen mit Schalter rechts */
+.sw{position:relative;flex:none;width:34px;height:20px;border-radius:30px;background:#dfe1d9;transition:background .16s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0002;transition:transform .16s}
+input:checked + .sw,input:checked ~ .sw{background:var(--ink)}
+input:checked + .sw::after,input:checked ~ .sw::after{transform:translateX(14px);background:var(--lime)}
+input:focus-visible + .sw,input:focus-visible ~ .sw{outline:2px solid #728d00;outline-offset:2px}
+.schalter input,.pause input,.modus input{position:absolute;opacity:0;width:1px;height:1px}
+.schalter{display:flex;align-items:center;gap:10px;padding:7px 0;cursor:pointer;border-top:1px solid var(--line)}
+h2 + .schalter{border-top-color:var(--ink)}
+.schalter em{flex:1;font-style:normal;font-weight:600;font-size:13.5px}
+/* Meine Bibliothek (22.12.): eigene Karte mit dem Ausweis als Zeichen */
+.bib{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:0 10px;margin-top:7px;padding:7px 10px 7px 8px;border:1px solid var(--line);border-radius:12px;background:var(--white)}
+.bi{display:grid;place-items:center;width:38px;height:38px;border-radius:9px;background:var(--lime);color:#141414}.bi svg{width:25px;height:25px}
+.bibtext label{display:block;font-weight:700;font-size:13.5px;line-height:1.3}.bibtext a{font-size:12px;color:var(--muted);text-decoration:none}.bibtext a:hover{color:var(--green)}
+.bib select{font:600 12.5px "Inter",system-ui,sans-serif;color:var(--ink);background:var(--white);border:1px solid var(--line);border-radius:999px;padding:4px 8px;max-width:140px;text-overflow:ellipsis}
+.bibfeld{grid-column:1/-1;padding-top:7px}.bibfeld input{width:100%;font:13px var(--mono);color:var(--ink);background:var(--white);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.bibfeld small{display:block;margin-top:3px;font-size:11.5px;line-height:1.35;color:var(--muted)}
+.seite{background:var(--ink);color:var(--paper);border-radius:12px;padding:11px 12px 12px;margin:2px 0 4px}
+.seite-kopf{display:flex;align-items:baseline;gap:8px;min-width:0}
+.seite .kicker{font:600 10.5px/1 var(--mono);letter-spacing:.035em;text-transform:uppercase;color:#b9bcb1;flex:none}
+.seite b{font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.zahlen{display:flex;gap:6px;margin-top:8px;font:600 11px/1 var(--mono);text-transform:uppercase}
+.zahlen span{border-radius:4px;padding:4px 6px}
+.z-offen{background:var(--lime);color:var(--ink)}
+.z-pw{background:#2b2b2b;box-shadow:inset 0 0 0 1px #ffffff38}
+.pause{display:flex;align-items:center;gap:10px;margin-top:9px;font-size:12.5px;color:#dfe1d9;cursor:pointer}
+.pause span:last-child{flex:1}
+.pause .sw{background:#3a3a3a}
+.pause input:checked + .sw{background:var(--lime)}
+.pause input:checked + .sw::after{background:var(--ink)}
+.seite.ruht{background:#3a3a3a}
+h2.frage{font:700 16px/1.3 "Inter",system-ui,sans-serif;letter-spacing:-.015em;text-transform:none;color:var(--ink);margin:10px 0 7px}
+.modi{display:flex;flex-direction:column;gap:6px}
+.modus{display:flex;gap:10px;align-items:center;padding:7px 12px;border:1px solid var(--line);border-radius:12px;background:var(--white);cursor:pointer}
+.modus > span{flex:1}
+.modus::before{content:"";flex:none;width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #9a9c94;background:var(--white)}
+.modus:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink),inset 4px 0 0 var(--lime)}
+.modus:has(input:checked)::before{box-shadow:inset 0 0 0 4.5px var(--ink)}
+.modus:has(input:focus-visible){outline:2px solid #728d00;outline-offset:2px}
+.modus:hover{border-color:#96a16d}
+.modus b{font-weight:700;font-size:13.5px}
+.modus i{font:600 9.5px/1 var(--mono);font-style:normal;text-transform:uppercase;background:var(--chip);color:var(--chiptext);border-radius:4px;padding:2px 5px;margin-left:4px;vertical-align:1px}
+.modus small{display:block;font-size:12px;color:var(--muted);line-height:1.35}
+footer{display:flex;justify-content:space-between;align-items:center;padding:10px 16px 12px;font:600 12.5px "Inter",system-ui,sans-serif;border-top:1px solid var(--line);background:var(--white)}
+footer a{color:var(--ink);text-decoration:none}
+footer a:hover{color:var(--green)}
