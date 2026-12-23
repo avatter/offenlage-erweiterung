@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Offenlage",
   "short_name": "Offenlage",
-  "version": "0.9.78",
+  "version": "0.9.79",
   "description": "Zeigt auf Nachrichtenseiten, welche Artikel offen lesbar sind – und bei Paywall-Artikeln offen lesbare Berichte zum selben Thema.",
   "icons": {
     "16": "icons/icon16.png",

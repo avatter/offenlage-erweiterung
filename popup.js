@@ -60,6 +60,7 @@ async function zeigen() {
   const ol = document.getElementById("themen");
   ol.textContent = "";
   const ohne = (medien) => medien.filter((q) => !(einst.ohneSpringer && OFFENLAGE.SPRINGER.has(q)));
+  await neueFassung();          // vor den Themen: Der Streifen braucht Platz, einpassen() rechnet ihn mit
   const { top, topStand } = await chrome.storage.local.get(["top", "topStand"]);
 
   // 1. Top-Themen wie auf der Startseite (das erste groß, Links zur Themenseite)
@@ -94,6 +95,17 @@ async function zeigen() {
     ol.appendChild(eintrag(t.t, links[0].u, zahl, links.slice(0, 3).map((l) => l.q), ol.children.length === 0, false));
   });
   einpassen(ol);
+}
+
+// Neue Version (ab 0.9.79): Aus einer ZIP-Datei geladene Fassungen aktualisieren sich nicht, darum ein Streifen im Fenster. Die aktuelle Nummer steht in den Daten.
+// Aus dem Chrome Web Store und in Firefox (update_url) erledigt das der Browser, dort bleibt der Streifen weg
+const nummer = (v) => String(v || "").split(".").slice(0, 3).map(Number);
+const neuer = (a, b) => { const x = nummer(a), y = nummer(b); for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); return false; };
+async function neueFassung() {
+  const m = chrome.runtime.getManifest(), feld = document.getElementById("neueFassung");
+  const gecko = (m.browser_specific_settings || {}).gecko || {}, daten = await OFFENLAGE.daten();
+  feld.hidden = !!(m.update_url || gecko.update_url) || !daten || !/^\d+(\.\d+){1,3}$/.test(daten.fassung || "") || !neuer(daten.fassung, m.version);
+  if (!feld.hidden) document.getElementById("nfText").textContent = `Deine ist ${nummer(m.version).join(".")}, aktuell ist ${nummer(daten.fassung).join(".")}.`;
 }
 
 // Nie scrollen (12.12.): Chrome und Firefox zeigen Popups höchstens 600 px hoch. Lange Überschriften machen

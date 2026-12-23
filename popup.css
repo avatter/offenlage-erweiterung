@@ -92,3 +92,6 @@ h2.frage{font:700 16px/1.3 "Inter",system-ui,sans-serif;letter-spacing:-.015em;t
 footer{display:flex;justify-content:space-between;align-items:center;padding:10px 16px 12px;font:600 12.5px "Inter",system-ui,sans-serif;border-top:1px solid var(--line);background:var(--white)}
 footer a{color:var(--ink);text-decoration:none}
 footer a:hover{color:var(--green)}
+/* Neue Version (0.9.79): nur bei Fassungen, die der Browser nicht selbst aktualisiert */
+.neuefassung{display:flex;align-items:center;gap:10px;margin:10px 14px 0;padding:9px 12px;border-radius:12px;background:var(--lime);color:#141414;text-decoration:none;font-size:13px;line-height:1.35}.neuefassung[hidden]{display:none}
+.neuefassung b{display:block;font-weight:700}.neuefassung .holen{margin-left:auto;flex:none;background:#141414;color:var(--lime);border-radius:99px;padding:7px 12px;font-weight:600}.neuefassung:focus-visible{outline:2px solid #141414;outline-offset:2px}
