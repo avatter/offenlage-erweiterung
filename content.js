@@ -647,7 +647,7 @@
         .bh{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin-top:2px;
             font-size:12.5px;line-height:1.35;color:#3d3f39;transition:color .12s}
         li a:hover b,li a:focus-visible b,li a:hover .bh,li a:focus-visible .bh{color:var(--green)}
-        .t,.u{font:600 10.5px/1.4 var(--mono);letter-spacing:.035em;text-transform:uppercase;color:var(--muted);margin:0 0 5px}
+        .t,.u{font:13px/1.4 ${schrift()};color:var(--muted);margin:0 0 5px}
         .medien{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;margin:11px 0 2px;font-size:12px;color:var(--muted)}
         .medien b{padding:3px 8px;border-radius:5px;background:var(--surface);color:var(--ink);font-weight:600;line-height:1.35}`; }
   function schrift() { return `"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif`; }
@@ -666,15 +666,15 @@ ${kastenBasis()}
         .l{display:flex;align-items:center;gap:4px;padding:5px 5px 5px 6px;background:var(--paper);color:var(--ink);
            border:1px solid var(--line);border-radius:999px;box-shadow:0 8px 24px rgba(20,20,20,.13),0 1px 3px rgba(20,20,20,.08)}
         .a{display:flex;align-items:center;gap:10px;background:none;border:0;color:inherit;cursor:pointer;padding:4px 6px 4px 10px;
-           border-radius:999px;font:600 10.5px/1 var(--mono);letter-spacing:.035em}
+           border-radius:999px;font:600 12.5px/1 ${schrift()}}
         .lg{height:11px}
         .n{padding:4px 7px;border-radius:5px;background:var(--surface);color:var(--ink);transition:background .12s}
         .a:hover .n,.a:focus-visible .n{background:var(--lime)}
         .x{width:26px;height:26px;font-size:16px}
       </style>
       <div class="l" role="complementary" aria-label="Offenlage">
-        <button class="a" type="button" aria-expanded="false">${logo()}<span class="n">${esc(thema.sn || anzahl)} OFFENE MELDUNGEN ZUM THEMA ▸</span></button>
-        <button class="x" type="button" aria-label="Leiste schließen">×</button>
+        <button class="a" type="button" aria-expanded="false">${logo()}<span class="n">${esc(thema.sn || anzahl)} offene Meldungen zum Thema ▸</span></button>
+        <button class="x" type="button" aria-label="Leiste schließen">${kreuz()}</button>
       </div>`;
     schatten.querySelector(".a").addEventListener("click", () => {
       wirt.remove();
@@ -682,6 +682,11 @@ ${kastenBasis()}
     });
     schatten.querySelector(".x").addEventListener("click", () => wirt.remove());
     document.documentElement.appendChild(wirt);
+  }
+
+  // 23.12. 14:28: gezeichnet, das Schriftzeichen saß je nach Schrift zu tief
+  function kreuz() {
+    return '<svg viewBox="0 0 10 10" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M1 1l8 8M9 1l-8 8"/></svg>';
   }
 
   function hinweisZeigen(alternativen, thema, zusatz, art = "paywall") {
@@ -703,7 +708,7 @@ ${kastenBasis()}
            font:14px/1.45 ${schrift()};-webkit-font-smoothing:antialiased;border:1px solid var(--line);border-radius:12px;
            box-shadow:0 14px 36px rgba(20,20,20,.15),0 2px 6px rgba(20,20,20,.07)}
         .o{display:flex;align-items:center;gap:9px;padding:11px 11px 10px 14px;border-bottom:1px solid var(--line);
-           font:600 10.5px/1 var(--mono);letter-spacing:.035em;color:var(--muted)}
+           font:600 12px/1 ${schrift()};color:var(--muted)}
         .lg{height:12px}
         .o .art{margin-right:auto;padding:4px 7px;border-radius:5px;background:var(--surface);color:var(--ink)}
         .o .art.frei{background:var(--lime)}
@@ -716,7 +721,7 @@ ${kastenBasis()}
            -webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 2px;margin:0 -2px;transition:color .12s}
         a.h:hover .tt,a.h:focus-visible .tt{color:var(--green)}
         .h .pf{white-space:nowrap}
-        .z{font:11px/1.4 var(--mono);color:var(--muted);margin:0 0 6px}
+        .z{font:12.5px/1.4 ${schrift()};color:var(--muted);margin:0 0 6px}
         ul{margin-top:8px}
         a.alle{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;padding:10px 14px;border-radius:999px;
            background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:13px;line-height:1.25;text-align:center}
@@ -731,7 +736,7 @@ ${kastenBasis()}
         a.bib:hover{color:var(--green)}
       </style>
       <div class="k" role="complementary" aria-label="Offenlage: offen lesbare Meldungen">
-        <div class="o">${logo()}<span class="art${art === "perspektiven" ? " frei" : ""}">${art === "perspektiven" ? "OFFEN" : "PAYWALL"}</span><button class="x" type="button" aria-label="Hinweis schließen">×</button></div>
+        <div class="o">${logo()}<span class="art${art === "perspektiven" ? " frei" : ""}">${art === "perspektiven" ? "Offen" : "Paywall"}</span><button class="x" type="button" aria-label="Hinweis schließen">${kreuz()}</button></div>
         <div class="i">
           <p class="t">${art === "bibliothek" ? "Vielleicht mit deinem Ausweis lesbar" : art === "paywall" ? "Offen lesbar zum selben Thema" : "Weitere Meldungen zum selben Thema"}</p>
           ${thema.s ? `<a class="h" href="${esc(thema.s)}" target="_blank" rel="noopener"><span class="tt">${titelMitPfeil(thema.t)}</span></a>` : thema.t ? `<p class="h"><span class="tt">${esc(thema.t)}</span></p>` : ""}
@@ -845,7 +850,8 @@ ${kastenBasis()}
     if (!namen.length) return "";
     const gezeigt = namen.slice(0, 4);
     // 21.12. (Rückmeldung: „Offen bei ntv“, Knopf „Alle Meldungen aus 2 Medien“): dieselbe Zahl wie der Knopf (sn = Medien der Themenseite)
-    const weitere = Math.max(0, Math.max(thema.sn || 0, thema.n || 0, namen.length) - gezeigt.length);
+    // 23.12. 14:29 („+ 21 weitere“ über „aus 21 Medien“): dieselbe Zahl wie im Knopf darunter, also die Medien auf der Themenseite
+    const weitere = Math.max(0, (thema.s && thema.sn > 1 ? thema.sn : Math.max(thema.n || 0, namen.length)) - gezeigt.length);
     return `<div class="medien">Offen bei ${gezeigt.map((q) => `<b>${esc(q)}</b>`).join("")}` +
       (weitere ? `<span>+ ${weitere} weitere</span>` : "") + "</div>";
   }

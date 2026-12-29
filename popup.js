@@ -4,8 +4,7 @@
 const SCHALTER = ["ohneSpringer", "springerHinweis"];
 const uhr = (d) => new Date(d).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
 
-// gross: erstes Thema als Aufmacher (größer, „Lesen bei“ mit Medien); kein Bild mehr (11.12.: Ausschnitt und
-// abgeschnittene Bildnachweise passten im schmalen Popup nicht)
+// gross: erstes Thema als Aufmacher (größer), sonst wie die anderen; „Lesen bei“ ist seit dem 27.12. auch auf der Website weg. Ohne Bild: Mit Foto passen nur zwei statt fünf Themen ins Fenster (29.12.)
 function eintrag(titel, url, zahl, medien, gross, eil) {
   const li = document.createElement("li");
   if (gross) li.className = "aufmacher";
@@ -27,27 +26,12 @@ function eintrag(titel, url, zahl, medien, gross, eil) {
   t.appendChild(text);
   a.appendChild(t);
   const meldungen = `${zahl} ${zahl === 1 ? "Medium" : "Medien"}`;
-  if (gross && medien.length) {
-    const z = document.createElement("span");
-    z.className = "lesen";
-    z.append("Lesen bei");
-    for (const q of medien.slice(0, 3)) {
-      const p = document.createElement("span");
-      p.className = "pill";
-      p.textContent = q;
-      z.appendChild(p);
-    }
-    const n = document.createElement("span");
-    n.className = "zahl";
-    n.textContent = meldungen + " →";
-    z.appendChild(n);
-    a.appendChild(z);
-  } else {
-    const n = document.createElement("span");
-    n.className = "n";
-    n.textContent = meldungen + (medien.length ? " · " + medien.slice(0, 3).join(" · ") : "");
-    a.appendChild(n);
-  }
+  const n = document.createElement("span");
+  n.className = "n";
+  const b = document.createElement("b");
+  b.textContent = meldungen;
+  n.append(b, medien.length ? " · " + medien.slice(0, 3).join(" · ") : "");
+  a.appendChild(n);
   li.appendChild(a);
   return li;
 }
@@ -70,7 +54,7 @@ async function zeigen() {
     for (const t of top) {
       const medien = ohne(t.medien);
       if (t.medien.length && !medien.length) continue; // nur Springer-Medien
-      const zahl = einst.ohneSpringer && t.medien.length ? medien.length : t.n;
+      const zahl = medien.length || t.n;          // 29.12.: t.n zählt Meldungen, darunter stand aber „41 Medien“
       ol.appendChild(eintrag(t.titel, t.url, zahl, medien, erster, t.eil));
       erster = false;
       if (ol.children.length >= 6) break;
