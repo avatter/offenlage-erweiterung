@@ -153,6 +153,13 @@ const OFFENLAGE = {
   },
 
   // Status eines Teasers nach der Regel der Website: "p", "o" oder null (Regel greift nicht)
+  // 29.12. (Rückmeldung per Mail): Beim Tagesspiegel stand „offen“ an „Datenschutzerklärung“ in der Fußzeile. Seitenfuß und Pflichtangaben sind keine Artikel
+  DIENST: /^\W*(?:Datenschutz(?!beauftragt|behörde|verstoß|verstöße|grundverordnung)[\wäöüß-]*|Impressum|AGB|Allgemeine Geschäftsbedingungen|Nutzungs(?:bedingungen|basierte)|Cookie-?\S*|Privatsphäre\S*|Privacy|Barrierefreiheit|Erklärung zur Barrierefreiheit|Mediadaten|Verträge hier kündigen|Vertrag kündigen|Abo kündigen|Widerruf\S*)(?:\s+(?:der|des|zur|für|und|von|-)?\s*[\wäöüßÄÖÜ-]+){0,4}\W*$/i,
+  dienstLink(a) {
+    const fuss = a.closest("footer,[role=contentinfo]");
+    return !!(fuss && !a.closest("article")) || OFFENLAGE.DIENST.test((a.innerText || "").trim());
+  },
+
   teaserStatus(regel, a) {
     if (!regel) return null;
     const karte = a.closest(regel.karte);
@@ -427,7 +434,10 @@ weniger braucht brauchen immer schon ganz besser große großen`.split(/\s+/)),
     const h1 = document.querySelector("h1");
     if (regel && h1) {
       const rahmen = h1.closest(regel.karte) || document.body;
-      const davor = (e) => e.closest(regel.karte) === h1.closest(regel.karte) &&
+      // 30.12.: Beim Kölner Stadt-Anzeiger trägt der Menüpunkt „KStA PLUS“ dasselbe Zeichen und steht auf jeder Seite vor der Überschrift. Jeder freie Artikel galt
+      // damit als Bezahlartikel. Zeichen in einem Menü zählen nicht
+      const imMenue = (e) => { const n = e.closest("nav,[role=navigation],footer"); return !!n && !n.contains(h1); };
+      const davor = (e) => !imMenue(e) && e.closest(regel.karte) === h1.closest(regel.karte) &&
                            (h1.contains(e) || (e.compareDocumentPosition(h1) & Node.DOCUMENT_POSITION_FOLLOWING));
       if (regel.paywall && [...rahmen.querySelectorAll(regel.paywall)].some(davor)) return "Plus-Zeichen über der Überschrift";
       if (regel.text && [...rahmen.querySelectorAll(regel.text.in)].some((e) => davor(e) && e.textContent.trim() === regel.text.ist)) {

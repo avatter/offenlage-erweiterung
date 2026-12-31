@@ -206,6 +206,7 @@
       // Ersatzlinks für Screenreader-freie Klickflächen (ZEIT: zon-teaser__faux-link) tragen keine sichtbare Überschrift
       if (a.closest("[aria-hidden='true']")) continue;
       if (url === hier) continue;   // Link auf den Artikel, auf dem man gerade ist
+      if (OFFENLAGE.dienstLink(a)) continue;   // Datenschutzerklärung, Impressum und alles andere im Seitenfuß
       let nachRegel = eigeneSeite(a) ? OFFENLAGE.teaserStatus(regel, a) : null;
       // auf Artikelseiten ist das ganze <article> eine „Karte“ mit Plus-Zeichen – Autoren- und Textlinks darin sind keine Teaser
       if (nachRegel && regel && hauptartikel(a.closest(regel.karte) || document.body)) nachRegel = null;
