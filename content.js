@@ -243,7 +243,7 @@
   const ergebnis = new Map(); // Adresse → [offen, thema] der gesetzten Marke
   const zweit = new Map();    // Adresse → (Karte → Link) weitere Stellen, die auf das Ergebnis warten
   function einzelKarte(a) {
-    const k = a.closest(KARTE);
+    const k = (regel && a.closest(regel.karte)) || a.closest(KARTE); // 31.12. (Übermedien): die Dachzeile „teaser__kicker“ ist selbst ein Link und galt als eigene Karte
     return k && new Set([...k.querySelectorAll("a[href]")].map((l) => OFFENLAGE.normurl(l.href))).size <= 3 ? k : null;
   }
   function zweitstelle(a, url) {
@@ -325,10 +325,16 @@
       let ziel = ueber || [...a.querySelectorAll(UEBERSCHRIFT)].find(sicht) || a;
       // absteigen in das Kind mit dem meisten sichtbaren Text: das ist die Überschrift, nicht Dachzeile oder Autorenzeile
       const laenge = (k) => (k.innerText || "").trim().length;
+      // 2.1.2027 (Volksfreund, „Meistgelesen“): Dort steht die Überschrift ohne eigenes Element neben der Dachzeile, und die Marke
+      // rutschte in die Dachzeile. Dachzeilen zählen nur, wenn es sonst nichts gibt; eigener Text des Elements hält die Marke fest
+      const DACHZEILE = "[data-cy*='kicker' i],[class*='kicker' i],[class*='dachzeile' i],[class*='overline' i]";
+      const eigenerText = (k) => [...k.childNodes].reduce((n, x) => n + (x.nodeType === 3 ? x.data.trim().length : 0), 0);
       for (;;) {
-        const kinder = [...ziel.children].filter((k) => sicht(k) && laenge(k) >= 10 &&
-                                                 !/^(svg|img|picture|figure)$/i.test(k.tagName) && !k.classList.contains("offenlage-marke"));
-        if (!kinder.length) break;
+        let kinder = [...ziel.children].filter((k) => sicht(k) && laenge(k) >= 10 &&
+                                               !/^(svg|img|picture|figure)$/i.test(k.tagName) && !k.classList.contains("offenlage-marke"));
+        const ohneDach = kinder.filter((k) => !k.matches(DACHZEILE));
+        if (ohneDach.length || eigenerText(ziel) >= 10) kinder = ohneDach;
+        if (!kinder.length || eigenerText(ziel) > Math.max(...kinder.map(laenge))) break;
         ziel = kinder.reduce((best, k) => (laenge(k) >= laenge(best) ? k : best));
       }
       if (!ueber && versteckt(ziel, a)) {
@@ -344,6 +350,8 @@
         }
       } else {
         ziel.appendChild(marke);
+        // liegt sie trotzdem auf fremdem Text (Zeile mit fester Höhe), bekommt sie eine eigene Zeile am Ende des Links
+        if (!ueber && ziel !== a && verdecktText(marke, a)) { marke.classList.add("offenlage-zeile"); a.appendChild(marke); }
       }
       marken.set(a, marke);
       // Seiten wie die FAZ machen die Überschrift beim Überfahren per opacity blasser – unsere Marke darin verblasste mit.
@@ -363,6 +371,22 @@
       zweit.delete(url);
       for (const [k, w] of weitere) if (w !== a && w.isConnected && !k.querySelector(".offenlage-marke")) setzen(w, offen, thema);
     }
+  }
+
+  // Liegt die Marke auf Text, der nicht zu ihr gehört? (mehr als ein paar Punkte, Zeilen berühren sich oft)
+  function verdecktText(marke, in_) {
+    const m = marke.getBoundingClientRect();
+    const lauf = document.createTreeWalker(in_, NodeFilter.SHOW_TEXT);
+    while (lauf.nextNode()) {
+      const n = lauf.currentNode;
+      if (marke.contains(n) || !n.data.trim()) continue;
+      const b = document.createRange();
+      b.selectNodeContents(n);
+      for (const r of b.getClientRects()) {
+        if (Math.min(m.right, r.right) - Math.max(m.left, r.left) > 4 && Math.min(m.bottom, r.bottom) - Math.max(m.top, r.top) > 4) return true;
+      }
+    }
+    return false;
   }
 
   // Modus (12.12.): im Hardcore-Modus liegt über Paywall-Karten ein dunkler Schleier, die Marke darüber. Jede
@@ -594,6 +618,7 @@
       .offenlage-offen{background:#d4ff3a!important;color:#141414!important;box-shadow:inset 0 0 0 1px rgba(20,20,20,.16)!important}
       .offenlage-paywall{background:#141414!important;color:#fafaf7!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)!important}
       .offenlage-marke.offenlage-auf-bild{position:absolute!important;left:auto!important;right:8px!important;top:8px!important;margin:0!important;z-index:2147483000!important}
+      .offenlage-marke.offenlage-zeile{display:flex!important;margin:.35em 0 0!important}
       .offenlage-mitlink{padding-right:2px!important;z-index:2147483000!important}
       .offenlage-mehr{all:unset;display:inline-block!important;margin-left:5px!important;padding:1px 5px!important;border-radius:3px!important;cursor:pointer!important;
         background:#d4ff3a!important;color:#141414!important;font:600 10px/1.35 "IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace!important;
