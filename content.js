@@ -242,9 +242,12 @@
   // trotzdem nur einmal ermittelt und gilt für alle Stellen. Bild- und Textlink derselben Karte bleiben bei einer Marke.
   const ergebnis = new Map(); // Adresse → [offen, thema] der gesetzten Marke
   const zweit = new Map();    // Adresse → (Karte → Link) weitere Stellen, die auf das Ergebnis warten
+  // 31.12. (Übermedien): Die Dachzeile „teaser__kicker“ ist selbst ein Link und galt als eigene Karte. Umschließt die Karte der Regel die allgemeine, gilt sie;
+  // wo sie nur der Link selbst ist (RND, Stuttgarter Zeitung), bleibt es bei der allgemeinen
   function einzelKarte(a) {
-    const k = (regel && a.closest(regel.karte)) || a.closest(KARTE); // 31.12. (Übermedien): die Dachzeile „teaser__kicker“ ist selbst ein Link und galt als eigene Karte
-    return k && new Set([...k.querySelectorAll("a[href]")].map((l) => OFFENLAGE.normurl(l.href))).size <= 3 ? k : null;
+    const klein = (k) => k && new Set([...k.querySelectorAll("a[href]")].map((l) => OFFENLAGE.normurl(l.href))).size <= 3 ? k : null;
+    const eigene = regel ? klein(a.closest(regel.karte)) : null, allgemein = klein(a.closest(KARTE));
+    return eigene && (!allgemein || eigene.contains(allgemein)) ? eigene : allgemein;
   }
   function zweitstelle(a, url) {
     const erst = markiert.get(url);
